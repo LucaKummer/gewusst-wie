@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Anmeldung – Gewusst Wie Posting</title>
+<style>body{font-family:system-ui,sans-serif;max-width:600px;margin:0 auto;padding:24px;line-height:1.6}code{display:block;word-break:break-all;background:#eee;padding:12px;border-radius:8px}button{margin-top:12px;padding:10px 16px;font-size:1em}</style></head><body>
+<h1>Gewusst Wie Posting – Anmeldung</h1>
+<p id="msg">Kein Code erhalten.</p><code id="code"></code><button id="copy" hidden>Code kopieren</button>
+<p><small>Diese Seite speichert nichts und sendet nichts weiter. Der Code ist nur wenige Minuten gültig und nur einmal nutzbar.</small></p>
+<script>
+const p=new URLSearchParams(location.search),c=p.get('code'),e=p.get('error');
+if(c){document.getElementById('msg').textContent='Anmeldung erfolgreich. Dein einmaliger Code:';document.getElementById('code').textContent=c;const b=document.getElementById('copy');b.hidden=false;b.onclick=()=>navigator.clipboard.writeText(c).then(()=>b.textContent='Kopiert ✓');}
+else if(e){document.getElementById('msg').textContent='Fehler: '+e+' – '+(p.get('error_description')||'');}
+</script></body></html>
